@@ -3,13 +3,18 @@
 Proyecto de clase de **Estructuras de Datos (2016699), 2026-2**  
 Universidad Nacional de Colombia, Sede Bogotá, Facultad de Ingeniería
 
-**Autores:** 
-- Juan Diego Cuartas Casas 
-- Laura Juliana Espinosa Muñoz
-- Marco Antonio García Villamil
-- Nicolás Hernández Cardona
-- Santiago Neira Lamadrid
-- Juan Pablo Sánchez Ibáñez.
+**Lenguajes:** Java (sistema, interfaz gráfica, pruebas y mediciones) y Python (gráficas de las mediciones).
+
+## Integrantes y roles
+
+| Integrante | GitHub | Rol | Aportes principales |
+|---|---|---|---|
+| Juan Diego Cuartas Casas | JuanCuartasCasas | Registro y datos | Registro con validación, normalización de nombres, búsqueda e inserción del AVL, pruebas del registro final y datos de prueba guardados en archivo |
+| Laura Juliana Espinosa Muñoz | laurajespm | Repositorio y modelo | Dueña del repositorio e integración de las solicitudes; clases del modelo, comunidades, pruebas y diagrama del modelo |
+| Marco Antonio García Villamil | marcogarciavillasmil | Mediciones | Generador de datos con semilla, analizador de tiempos, gráficas y documentación de las mediciones |
+| Nicolás Hernández Cardona | nhernandez29 | Coordinación e integración | Integración de cada entrega, estructuras de la entrega final, interfaz gráfica, comparación de versiones y reportes |
+| Santiago Neira Lamadrid | Santypyhton | Pruebas y manuales | Pruebas de normalización, comunidades, conexiones y carga de datos; manuales del menú y de la interfaz |
+| Juan Pablo Sánchez Ibáñez | plezzy | AVL y consultas | Árbol AVL, consulta por ID y ranking, pruebas del ranking y del dibujo del AVL, tabla de complejidades |
 
 ---
 
@@ -134,11 +139,13 @@ La **cola** también se usa dentro de las clases: cada `Deporte` tiene una cola 
 Proyecto-ED/
 ├── README.md
 ├── datos/
-│   └── estudiantes.txt              16 estudiantes de ejemplo
+│   ├── estudiantes.txt              16 estudiantes de ejemplo
+│   └── estudiantes_1000.txt         1 000 estudiantes generados con semilla, para cargar en la interfaz
 ├── resultados/
 │   ├── graficar.py                  dibuja las gráficas a partir de tiempos.csv
 │   ├── tiempos.csv                  mediciones de la Entrega 2
 │   ├── tiempos_final.csv            mediciones de la entrega final (las dos versiones y las estructuras nuevas)
+│   ├── comparar_versiones.py        relación entre las dos versiones para cada operación y tamaño
 │   └── tiempos_*.png / *.csv        gráficas, comparación, tabla y razones de crecimiento
 ├── src/
 │   ├── estructuras/
@@ -169,17 +176,29 @@ Proyecto-ED/
 │   ├── interfaz/                    ventana, pestañas y dibujos de la interfaz gráfica (Swing)
 │   └── analisis/
 │       ├── GeneradorDatos.java      datos de prueba al azar con semilla
+│       ├── ExportarDatos.java       guarda datos generados en un archivo que se puede cargar
 │       └── Analizador.java          mide los tiempos de cada operación
 ├── docs/
 │   ├── manual_de_uso.md             cómo usar cada opción del menú
+│   ├── manual_interfaz.md           cómo usar cada pestaña de la interfaz gráfica
+│   ├── modelo.md                    diagrama de clases del modelo
+│   ├── complejidades.md             costo de cada operación y de cada requisito
+│   ├── mediciones.md                metodología y resultados de las mediciones
 │   └── capturas/                    imágenes de la interfaz gráfica
 └── test/
     ├── deportes/PruebasRF2RF7.java        pruebas de RF2 y RF7
+    ├── interfaz/PruebasCargaDatos.java    carga de archivos y datos al azar de la interfaz
     └── pruebas/
         ├── PruebasSistema.java            estructuras y RF1 a RF7 (52 casos)
         ├── PruebasNormalizacion.java      nombres de deportes y orden del ranking
         ├── PruebasComunidades.java        formación, unión y separación de comunidades
-        └── PruebasEntregaFinal.java       estructuras nuevas y equivalencia de las dos versiones (41 casos)
+        ├── PruebasEntregaFinal.java       estructuras nuevas y equivalencia de las dos versiones (41 casos)
+        ├── PruebasRegistroFinal.java      registro, consulta y eliminación en la versión final
+        ├── PruebasConexionFinal.java      conexiones y comunidades, también al eliminar el puente
+        ├── PruebasRankingFinal.java       ranking, deportes más pedidos y listado por ID
+        ├── PruebasDibujoAVL.java          recorrido del AVL que usa la interfaz para dibujarlo
+        ├── PruebasModelo.java             estudiante, tipos de deporte, solicitud y comunidad
+        └── PruebasGenerador.java          el generador da los mismos datos con la misma semilla
 ```
 
 Las estructuras de datos están implementadas desde cero; no se usan las colecciones de `java.util`. El código del sistema solo usa de Java el `Scanner` y la lectura de archivos, `java.text.Normalizer` para quitar las tildes y `Comparator` para la prioridad del montículo. La interfaz usa Swing, que viene con el JDK. Las pruebas, el analizador y la generación de datos al azar usan `Random`.
@@ -208,7 +227,7 @@ java -cp out app.Aplicacion
 
 ![Pestaña de conexiones](docs/capturas/conexiones.png)
 
-Abre la ventana con los 16 estudiantes de `datos/estudiantes.txt` (también se le puede pasar otro archivo). Los botones de arriba cargan otro archivo, generan hasta 200 000 estudiantes al azar con semilla o dejan el sistema vacío. En la pestaña Conexiones, los ID 1001, 1012 y 1004 muestran una conexión indirecta, una directa y una que no existe. Hay más capturas de [comunidades](docs/capturas/comunidades.png) y del [montículo](docs/capturas/estructuras-monticulo.png) en `docs/capturas`.
+El [manual de la interfaz](docs/manual_interfaz.md) explica cada pestaña. Abre la ventana con los 16 estudiantes de `datos/estudiantes.txt` (también se le puede pasar otro archivo). Los botones de arriba cargan otro archivo, generan hasta 200 000 estudiantes al azar con semilla o dejan el sistema vacío. En la pestaña Conexiones, los ID 1001, 1012 y 1004 muestran una conexión indirecta, una directa y una que no existe. Hay más capturas de [comunidades](docs/capturas/comunidades.png) y del [montículo](docs/capturas/estructuras-monticulo.png) en `docs/capturas`.
 
 ### Menú de consola
 
@@ -227,10 +246,25 @@ java -cp out pruebas.PruebasSistema
 java -cp out pruebas.PruebasNormalizacion
 java -cp out pruebas.PruebasComunidades
 java -cp out pruebas.PruebasEntregaFinal
+java -cp out pruebas.PruebasRegistroFinal
+java -cp out pruebas.PruebasConexionFinal
+java -cp out pruebas.PruebasRankingFinal
+java -cp out pruebas.PruebasDibujoAVL
+java -cp out pruebas.PruebasModelo
+java -cp out pruebas.PruebasGenerador
+java -cp out interfaz.PruebasCargaDatos
 java -cp out deportes.PruebasRF2RF7
 ```
 
-`PruebasSistema` imprime PASÓ o FALLÓ por cada caso y termina con código 1 si alguno falla. Incluye casos borde de la lista, la cola y el AVL (eliminar hojas, nodos con un hijo y con dos hijos, 20 000 operaciones al azar y la altura del AVL), cada requisito funcional y una prueba que compara 12 000 conexiones con un cálculo independiente de la distancia mínima. `PruebasNormalizacion` comprueba que un deporte escrito de formas distintas (con o sin tildes, mayúsculas o espacios de más) se reconozca como uno solo y el orden del ranking. `PruebasComunidades` comprueba cuándo se forma una comunidad, cómo se unen dos grupos al registrar a alguien que comparte deporte con ambos y cómo se separan al eliminarlo. `PruebasEntregaFinal` prueba la tabla hash (contra un arreglo como modelo, con colisiones y al crecer), el montículo (heapsort y operaciones mezcladas), los conjuntos disjuntos (contra etiquetas), el grafo (el camino más corto contra una matriz de distancias), el sistema final con los datos de ejemplo y la equivalencia: 12 000 operaciones al azar sobre las dos versiones, comparando los resultados después de cada lote. `PruebasRF2RF7` prueba RF2 y RF7 por separado.
+`PruebasSistema` imprime PASÓ o FALLÓ por cada caso y termina con código 1 si alguno falla. Incluye casos borde de la lista, la cola y el AVL (eliminar hojas, nodos con un hijo y con dos hijos, 20 000 operaciones al azar y la altura del AVL), cada requisito funcional y una prueba que compara 12 000 conexiones con un cálculo independiente de la distancia mínima. `PruebasNormalizacion` comprueba que un deporte escrito de formas distintas (con o sin tildes, mayúsculas o espacios de más) se reconozca como uno solo y el orden del ranking. `PruebasComunidades` comprueba cuándo se forma una comunidad, cómo se unen dos grupos al registrar a alguien que comparte deporte con ambos y cómo se separan al eliminarlo. `PruebasEntregaFinal` prueba la tabla hash (contra un arreglo como modelo, con colisiones y al crecer), el montículo (heapsort y operaciones mezcladas), los conjuntos disjuntos (contra etiquetas), el grafo (el camino más corto contra una matriz de distancias), el sistema final con los datos de ejemplo y la equivalencia: 12 000 operaciones al azar sobre las dos versiones, comparando los resultados después de cada lote. `PruebasRegistroFinal`, `PruebasConexionFinal` y `PruebasRankingFinal` prueban los requisitos en la versión final: ID repetidos y nombres de deportes, conexiones con los datos de ejemplo (también al eliminar al estudiante que hace de puente y al volver a unir los grupos), el ranking, los deportes más pedidos y el listado por ID. `PruebasDibujoAVL` revisa el recorrido que usa la interfaz para dibujar el AVL. `PruebasModelo` prueba las clases del modelo, `PruebasGenerador` que el generador sea reproducible y `PruebasCargaDatos` la carga de archivos de la interfaz, con líneas que tienen errores. `PruebasRF2RF7` prueba RF2 y RF7 por separado.
+
+### Datos de prueba guardados
+
+```bash
+java -cp out analisis.ExportarDatos 1000 30 2026 datos/estudiantes_1000.txt
+```
+
+Guarda estudiantes generados al azar en el mismo formato que lee la interfaz, así que se pueden cargar con el botón Cargar archivo. Con la misma semilla siempre sale el mismo archivo; `datos/estudiantes_1000.txt` es el de 1 000 estudiantes con 30 deportes y semilla 2026.
 
 ### Mediciones
 
@@ -239,7 +273,7 @@ java -Xmx8g -cp out analisis.Analizador --salida=resultados/tiempos_final.csv
 python3 resultados/graficar.py resultados/tiempos_final.csv
 ```
 
-El analizador genera estudiantes al azar con semilla fija y mide cada operación con `System.nanoTime` para n = 1 000, 10 000, 100 000 y 1 000 000 (opciones al inicio de `Analizador.java`, por ejemplo `--tamanos=10000,100000 --vueltas=5`). Mide las estructuras por separado (lista, cola, tabla hash frente al AVL, montículo y conjuntos disjuntos) y las dos versiones del sistema con los mismos datos; `--sistema=entrega2` o `--sistema=final` mide solo una. `graficar.py` dibuja una gráfica por estructura con la curva teórica ajustada, la comparación de las dos versiones, una tabla y las razones de crecimiento entre tamaños.
+El analizador genera estudiantes al azar con semilla fija y mide cada operación con `System.nanoTime` para n = 1 000, 10 000, 100 000 y 1 000 000 (opciones al inicio de `Analizador.java`, por ejemplo `--tamanos=10000,100000 --vueltas=5`). Mide las estructuras por separado (lista, cola, tabla hash frente al AVL, montículo y conjuntos disjuntos) y las dos versiones del sistema con los mismos datos; `--sistema=entrega2` o `--sistema=final` mide solo una. `graficar.py` dibuja una gráfica por estructura con la curva teórica ajustada, la comparación de las dos versiones, una tabla y las razones de crecimiento entre tamaños, y `comparar_versiones.py` calcula cuántas veces es más rápida una versión que la otra. La metodología y los resultados están explicados en [mediciones.md](docs/mediciones.md) y el costo de cada operación en [complejidades.md](docs/complejidades.md).
 
 ## Estado del proyecto
 
