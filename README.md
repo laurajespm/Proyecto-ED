@@ -10,9 +10,9 @@ Universidad Nacional de Colombia, Sede Bogotá, Facultad de Ingeniería
 | Integrante | GitHub | Rol | Aportes principales |
 |---|---|---|---|
 | Juan Diego Cuartas Casas | JuanCuartasCasas | Registro y datos | Registro con validación, normalización de nombres, búsqueda e inserción del AVL, pruebas del registro final y datos de prueba guardados en archivo |
-| Laura Juliana Espinosa Muñoz | laurajespm | Repositorio y modelo | Dueña del repositorio e integración de las solicitudes; clases del modelo, comunidades, pruebas y diagrama del modelo |
+| Laura Juliana Espinosa Muñoz | laurajespm | Repositorio y modelo | Dueña del repositorio e integración de las solicitudes; clases del modelo, comunidades y diagrama del modelo |
 | Marco Antonio García Villamil | marcogarciavillasmil | Mediciones | Generador de datos con semilla, analizador de tiempos, gráficas y documentación de las mediciones |
-| Nicolás Hernández Cardona | nhernandez29 | Coordinación e integración | Integración de cada entrega, estructuras de la entrega final, interfaz gráfica, comparación de versiones y reportes |
+| Nicolás Hernández Cardona | nhernandez29 | Coordinación e integración | Integración de cada entrega, estructuras de la entrega final, interfaz gráfica, comparación de versiones, pruebas del modelo y reportes |
 | Santiago Neira Lamadrid | Santypyhton | Pruebas y manuales | Pruebas de normalización, comunidades, conexiones y carga de datos; manuales del menú y de la interfaz |
 | Juan Pablo Sánchez Ibáñez | plezzy | AVL y consultas | Árbol AVL, consulta por ID y ranking, pruebas del ranking y del dibujo del AVL, tabla de complejidades |
 
